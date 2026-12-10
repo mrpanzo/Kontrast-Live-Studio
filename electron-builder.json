@@ -1,6 +1,9 @@
 {
   "appId": "com.kontrast.livestudio",
   "productName": "Kontrast Live Studio",
+  "npmRebuild": false,
+  "nodeGypRebuild": false,
+  "buildDependenciesFromSource": false,
   "directories": {
     "output": "release"
   },
@@ -8,11 +11,13 @@
     "dist/**/*",
     "electron/**/*",
     "public/pwa-512x512.png",
-    "package.json"
+    "package.json",
+    "!node_modules/**/*"
   ],
   "extraMetadata": {
     "main": "electron/main.cjs",
     "version": "1.0.0",
+    "author": "Kontrast Live Studio",
     "description": "Kontrast Live Studio — Estúdio de Transmissão ao Vivo"
   },
   "win": {
