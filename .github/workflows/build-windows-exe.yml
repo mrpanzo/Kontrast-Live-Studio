@@ -21,15 +21,17 @@ jobs:
           node-version: 22
 
       - name: Install web dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web bundle
         run: npm run build
 
       - name: Install Electron & electron-builder
-        run: npm install --no-save electron electron-builder
+        run: npm install --no-save --legacy-peer-deps electron electron-builder
 
       - name: Package Windows .exe (NSIS Installer & Portable)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npx electron-builder --win --config electron-builder.json
 
       - name: Upload Windows .exe artifacts
@@ -37,3 +39,4 @@ jobs:
         with:
           name: Kontrast-Live-Studio-Windows-EXE
           path: release/*.exe
+

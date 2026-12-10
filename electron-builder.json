@@ -11,7 +11,9 @@
     "package.json"
   ],
   "extraMetadata": {
-    "main": "electron/main.cjs"
+    "main": "electron/main.cjs",
+    "version": "1.0.0",
+    "description": "Kontrast Live Studio — Estúdio de Transmissão ao Vivo"
   },
   "win": {
     "icon": "public/pwa-512x512.png",

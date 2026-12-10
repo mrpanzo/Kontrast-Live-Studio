@@ -4,12 +4,13 @@ echo ========================================================
 echo   Gerando Kontrast Live Studio (.exe) para Windows
 echo ========================================================
 echo.
-call npm install
+call npm install --legacy-peer-deps
 if errorlevel 1 goto erro
 call npm run build
 if errorlevel 1 goto erro
-call npm install --no-save electron electron-builder
+call npm install --no-save --legacy-peer-deps electron electron-builder
 if errorlevel 1 goto erro
+set CSC_IDENTITY_AUTO_DISCOVERY=false
 call npx electron-builder --win --config electron-builder.json
 if errorlevel 1 goto erro
 echo.
